@@ -4,10 +4,10 @@
 Summary:	Program for tidying up messy HTML
 Name:		tidyp
 Version:	1.04
-Release:	14
+Release:	15
 Group:		Text tools
 License:	W3C License
-URL:		https://petdance/tidyp
+URL:		https://tidyp.com/
 Source0:	https://github.com/petdance/tidyp/archive/refs/tags/%{version}.tar.gz
 Patch0:		tidy-20081224cvs-fix-format-errors.patch
 
