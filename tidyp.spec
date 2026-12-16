@@ -13,7 +13,6 @@ Patch0:		tidy-20081224cvs-fix-format-errors.patch
 
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
 %description
@@ -37,7 +36,7 @@ linked with %{name}.
 %package -n	%{develname}
 Summary:	Headers for developing programs that will use %{name}
 Group:		Development/Other
-Requires:	%{libname} = %{version}-%{release}
+Requires:	%{libname} = %{EVRD}
 Provides:	%{name}-devel = %{version}-%{release}
 
 %description -n	%{develname}
@@ -47,6 +46,13 @@ applications which will use %{name}.
 %prep
 %autosetup -p1
 %configure
+# slibtoolize installs ltmain.sh, and that file exits 0. The generated
+# libtool script then builds nothing, so bin cannot find libtidyp.la.
+cat > libtool << 'EOF'
+#!/bin/sh
+exec slibtool-shared "$@"
+EOF
+chmod +x libtool
 
 %build
 %make_build
