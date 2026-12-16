@@ -45,14 +45,10 @@ applications which will use %{name}.
 
 %prep
 %autosetup -p1
+# aclocal must see slibtool's LT_INIT. The libtool-base copy makes the
+# generated libtool script a stub that exits 0 and builds no library.
+export ACLOCAL_PATH=/usr/share/slibtool
 %configure
-# slibtoolize installs ltmain.sh, and that file exits 0. The generated
-# libtool script then builds nothing, so bin cannot find libtidyp.la.
-cat > libtool << 'EOF'
-#!/bin/sh
-exec slibtool-shared "$@"
-EOF
-chmod +x libtool
 
 %build
 %make_build
